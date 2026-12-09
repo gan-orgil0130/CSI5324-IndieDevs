@@ -1931,7 +1931,7 @@ Existing platforms generally focus on a single medium (such as SoundCloud) or ca
 % \begin{guidance}[Domain model is not a class diagram]
 % Use only nouns from the problem statement as domain classes. Do not
 % include methods, data types, UI classes, or persistence/database
-% details -- those belong to design, not analysis. Show entities and the
+% details; those belong to design, not analysis. Show entities and the
 % associations/multiplicities between them, not implementation.
 % \end{guidance}
 
@@ -1947,137 +1947,183 @@ Existing platforms generally focus on a single medium (such as SoundCloud) or ca
 }
 
 % ---------------------------------------------------
-% 2. DEFINE CLASSES & COORDINATES
+% 2. DEFINE DOMAIN ENTITIES & COORDINATES
 % ---------------------------------------------------
 
-% Center Row (Y=0)
-\begin{class}[text width=3.5cm]{User}{0,0}
-  \attribute{userID}
-  \attribute{username}
-  \attribute{email}
-  \attribute{accountStatus}
-  \attribute{joinDate}
+% Row 1 (Y=10.5)
+\begin{class}[text width=3.4cm]{Message}{-14.5,10.5}
+  \attribute{messageID}
+  \attribute{content}
+  \attribute{sentAt}
 \end{class}
 
-\begin{class}[text width=3cm]{Profile}{-7,0}
-  \attribute{profileID}
-  \attribute{avatarURL}
-  \attribute{displayTheme}
+\begin{class}[text width=3.6cm]{Conversation}{-7.5,10.5}
+  \attribute{conversationID}
+  \attribute{lastMessageAt}
 \end{class}
 
-\begin{class}[text width=4cm]{Report}{8,0}
-  \attribute{reportID}
-  \attribute{reportedUser}
-  \attribute{reportingUser}
-  \attribute{reportedMessage}
-  \attribute{reason}
-  \attribute{timestamp}
-  \attribute{resolutionStatus}
-\end{class}
-
-% Top Row (Y=8)
-\begin{class}[text width=4.5cm]{VerificationApplication}{0,8}
+\begin{class}[text width=4.4cm]{VerificationApplication}{0.0,10.5}
   \attribute{applicationID}
+  \attribute{proposedGenre}
+  \attribute{portfolioLinks}
   \attribute{submissionDate}
-  \attribute{identityProofURL}
   \attribute{status}
 \end{class}
 
-\begin{class}[text width=3.5cm]{DirectMessage}{-7,8}
-  \attribute{messageID}
-  \attribute{content}
+\begin{class}[text width=3.2cm]{Admin}{10.5,10.5}
+\end{class}
+
+\begin{class}[text width=3.8cm]{BanAppeal}{18.5,10.5}
+  \attribute{appealID}
+  \attribute{reason}
+  \attribute{submittedAt}
+  \attribute{status}
+\end{class}
+
+% Row 2 (Y=1.0)
+\begin{class}[text width=3.4cm]{Notification}{-14.5,1.0}
+  \attribute{notificationID}
+  \attribute{message}
+  \attribute{createdAt}
+\end{class}
+
+\begin{class}[text width=3.6cm]{Profile}{-7.5,1.0}
+  \attribute{displayName}
+  \attribute{biography}
+  \attribute{avatarURL}
+  \attribute{privacySettings}
+\end{class}
+
+\begin{class}[text width=4.2cm]{User}{0.0,1.0}
+  \attribute{userID}
+  \attribute{username}
+  \attribute{displayName}
+  \attribute{role}
+  \attribute{accountStatus}
+\end{class}
+
+\begin{class}[text width=4.0cm]{Report}{10.5,1.0}
+  \attribute{reportID}
+  \attribute{targetType}
+  \attribute{reason}
   \attribute{timestamp}
-  \attribute{readStatus}
-  \attribute{sender}
-  \attribute{recipient}
+  \attribute{status}
+  \attribute{moderationAction}
 \end{class}
 
-\begin{class}[text width=3cm]{Admin}{8,8}
-  \attribute{adminID}
-  \attribute{workEmail}
-  \attribute{adminLevel}
-\end{class}
-
-% Bottom Row (Y=-8)
-\begin{class}[text width=4cm]{Fan}{-4,-8}
+\begin{class}[text width=4.2cm]{Fan}{18.5,1.0}
+  \attribute{email}
   \attribute{searchRadiusPreference}
-  \attribute{aboutBio}
+  \attribute{interests}
 \end{class}
 
-\begin{class}[text width=3.5cm]{Artist}{4,-8}
-  \attribute{artistBio}
-  \attribute{verificationStatus}
-\end{class}
-
-\begin{class}[text width=3.5cm]{Comment}{11,-8}
+% Row 3 (Y=-9.5)
+\begin{class}[text width=3.8cm]{Comment}{-7.5,-9.5}
   \attribute{commentID}
   \attribute{textContent}
   \attribute{timestamp}
   \attribute{visibilityStatus}
 \end{class}
 
-% Lowest Row (Y=-16)
-\begin{class}[text width=3.5cm]{Event}{4,-16}
+\begin{class}[text width=4.0cm]{Artist}{0.0,-9.5}
+  \attribute{artisticStyle}
+  \attribute{location}
+  \attribute{tags}
+\end{class}
+
+\begin{class}[text width=3.8cm]{Event}{10.5,-9.5}
   \attribute{eventID}
   \attribute{title}
-  \attribute{dateTime}
+  \attribute{startsAt}
   \attribute{location}
-  \attribute{description}
+  \attribute{isVirtual}
   \attribute{capacity}
-  \attribute{approvalStatus}
+  \attribute{status}
 \end{class}
 
-\begin{class}[text width=3.5cm]{MediaPost}{11,-16}
-  \attribute{postID}
+\begin{class}[text width=3.8cm]{Interaction}{18.5,-9.5}
+  \attribute{interactionType}
+  \attribute{genre}
+  \attribute{weight}
+  \attribute{timestamp}
+\end{class}
+
+% Row 4 (Y=-19.5)
+\begin{class}[text width=3.4cm]{MediaFile}{-7.5,-19.5}
+  \attribute{fileID}
+  \attribute{fileName}
   \attribute{mediaType}
-  \attribute{contentURL}
-  \attribute{caption}
-  \attribute{uploadTimestamp}
 \end{class}
 
+\begin{class}[text width=4.0cm]{Post}{0.0,-19.5}
+  \attribute{postID}
+  \attribute{textContent}
+  \attribute{isPublic}
+  \attribute{commentsAllowed}
+  \attribute{createdAt}
+\end{class}
+
+\begin{class}[text width=3.4cm]{TicketTier}{10.5,-19.5}
+  \attribute{tierName}
+  \attribute{price}
+\end{class}
 
 % ---------------------------------------------------
-% 3. DRAW ASSOCIATIONS (Custom Routed with Dual Multiplicities)
+% 3. DRAW ASSOCIATIONS (Orthogonal Routing)
 % ---------------------------------------------------
 
-% Inheritance
-\draw[umlcd style, ->, >=open triangle 90] (Fan.north) -- ++(0,1.5) -| (User.south west);
-\draw[umlcd style, ->, >=open triangle 90] (Artist.north) -- ++(0,1.5) -| (User.south east);
+% Inheritance (Generalization)
+\draw[umlcd style, ->, >=open triangle 90] (Artist.north) -- (User.south);
+\draw[umlcd style] ([xshift=-1.7cm]Fan.south) |- (0.0,-4.6);
+\draw[umlcd style, ->, >=open triangle 90] ([xshift=-0.4cm]Admin.south) |- (1.6,4.0) -- ([xshift=1.6cm]User.north);
 
-% Admin & Verification
-\draw[umlcd style, ->, >=angle 90] (Admin.west) -- node[inline label]{Reviews} node[near start, above, multi]{1} node[pos=0.95, above, multi]{0..*} (VerificationApplication.east);
-\draw[umlcd style, ->, >=angle 90] (User.north) -- node[inline label]{Submits} node[near start, right, multi]{1} node[pos=0.95, right, multi]{0..*} (VerificationApplication.south);
-\draw[umlcd style, ->, >=angle 90] (Admin.south) -- node[near start, right, multi]{1} ++(0,-2.5) -| node[pos=0.25, inline label]{Bans} node[pos=0.95, right, multi]{0..*} (User.north east);
+% Profile & Notifications
+\draw[umlcd style, ->, >=angle 90] (User.west |- Profile.east) -- node[inline label]{Has} node[near start, above, multi]{1} node[pos=0.92, above, multi]{1} (Profile.east);
+\draw[umlcd style, ->, >=angle 90] ([xshift=-1.7cm]User.south) |- node[pos=0.18, left, multi]{1} node[pos=0.75, inline label]{Receives} (-14.5,-3.6) -- node[pos=0.82, left, multi]{0..*} (Notification.south);
 
-% Profile
-\draw[umlcd style, ->, >=angle 90] (User.west) -- node[inline label]{Has} node[near start, above, multi]{1} node[pos=0.95, above, multi]{1} (Profile.east);
+% Conversations & Direct Messages
+\draw[umlcd style, ->, >=angle 90] ([xshift=-1.0cm]User.north) |- node[pos=0.15, right, multi]{2} node[pos=0.75, inline label]{Participates In} (-7.5,5.0) -- node[pos=0.82, right, multi]{0..*} (Conversation.south);
+\draw[umlcd style, ->, >=angle 90] ([xshift=-1.8cm]User.north) |- node[pos=0.20, left, multi]{1} node[pos=0.75, inline label]{Sends} (-14.5,3.2) -- node[pos=0.85, left, multi]{0..*} (Message.south);
+\draw[umlcd style, ->, >=angle 90] (Conversation.west) -- node[inline label]{Contains} node[near start, above, multi]{1} node[pos=0.92, above, multi]{0..*} (Message.east |- Conversation.west);
 
-% Direct Messages
-\draw[umlcd style, ->, >=angle 90] (User.west) -- node[near start, above, multi]{1} ++(-1.5,0) |- node[pos=0.75, inline label]{Sender} node[pos=0.95, above, multi]{0..*} (DirectMessage.east);
-\draw[umlcd style, ->, >=angle 90] (User.north west) -- node[near start, left, multi]{1} ++(0,1.5) -| node[pos=0.25, inline label]{Recipient} node[pos=0.95, left, multi]{0..*} (DirectMessage.south);
+% Verification, Ban Appeals & Admin Moderation
+\draw[umlcd style, ->, >=angle 90] (User.north) -- node[inline label]{Submits} node[near start, left, multi]{1} node[pos=0.90, left, multi]{0..*} (VerificationApplication.south);
+\draw[umlcd style, ->, >=angle 90] (Admin.west) -- node[inline label]{Reviews} node[near start, above, multi]{1} node[pos=0.93, above, multi]{0..*} (VerificationApplication.east |- Admin.west);
 
-% Reports System
-\draw[umlcd style, ->, >=angle 90] (Admin.south) -- node[inline label]{Resolves} node[near start, right, multi]{1} node[pos=0.95, right, multi]{0..*} (Report.north);
-\draw[umlcd style, ->, >=angle 90] (User.east) -- node[inline label]{Submits} node[near start, above, multi]{1} node[pos=0.95, above, multi]{0..*} (Report.west);
-\draw[umlcd style, ->, >=angle 90] (Report.south west) -- node[near start, left, multi]{0..*} ++(0,-1.5) -| node[pos=0.25, inline label]{Flags Account} node[pos=0.95, right, multi]{0..1} (User.south);
-\draw[umlcd style, ->, >=angle 90] (Report.south) -- node[near start, right, multi]{0..*} ++(0,-2.5) -| node[pos=0.25, inline label]{Flags Comment} node[pos=0.95, left, multi]{0..1} (Comment.north);
-\draw[umlcd style, ->, >=angle 90] (Report.east) -- node[near start, above, multi]{0..*} ++(4.5,0) |- node[pos=0.85, inline label]{Flags Post} node[pos=0.95, above, multi]{0..1} (MediaPost.east);
+\draw[umlcd style, ->, >=angle 90] (Fan.north) -- node[inline label]{Submits} node[near start, right, multi]{1} node[pos=0.90, right, multi]{0..*} (BanAppeal.south);
+\draw[umlcd style, ->, >=angle 90] (Admin.east) -- node[inline label]{Reviews} node[near start, above, multi]{1} node[pos=0.92, above, multi]{0..*} (BanAppeal.west |- Admin.east);
 
-% Follows & Events
-\draw[umlcd style, ->, >=angle 90] (Fan.east) -- node[inline label]{Follows} node[near start, above, multi]{0..*} node[pos=0.95, above, multi]{0..*} (Artist.west);
-\draw[umlcd style, ->, >=angle 90] (Artist.south) -- node[inline label]{Proposes} node[near start, right, multi]{1} node[pos=0.95, right, multi]{0..*} (Event.north);
-\draw[umlcd style, ->, >=angle 90] (Fan.south) |- node[pos=0.75, inline label]{Attends} node[near start, right, multi]{0..*} node[pos=0.95, above, multi]{0..*} (Event.west);
+\draw[umlcd style, ->, >=angle 90] ([xshift=-1.2cm]Admin.south) |- node[pos=0.12, left, multi]{0..*} node[pos=0.75, inline label]{Moderates} (0.8,5.6) -- node[pos=0.80, left, multi]{0..*} ([xshift=0.8cm]User.north);
 
-% Content Creation
-\draw[umlcd style, ->, >=angle 90] (User.south) -- node[near start, left, multi]{1} ++(0,-3.5) -| node[pos=0.25, inline label]{Writes} node[pos=0.95, right, multi]{0..*} (Comment.north west);
-\draw[umlcd style, ->, >=angle 90] (Artist.east) -- node[near start, above, multi]{1} ++(1.5,0) |- node[pos=0.75, inline label]{Uploads} node[pos=0.95, above, multi]{0..*} (MediaPost.west);
-\draw[umlcd style, ->, >=angle 90] (Comment.south) -- node[inline label]{Belongs To} node[near start, right, multi]{0..*} node[pos=0.95, right, multi]{1} (MediaPost.north);
+% Reports System (User, Post, Event only)
+\draw[umlcd style, ->, >=angle 90] ([xshift=0.5cm]Admin.south) -- node[inline label]{Resolves} node[near start, right, multi]{1} node[pos=0.92, right, multi]{0..*} ([xshift=0.5cm]Report.north);
+\draw[umlcd style, ->, >=angle 90] ([yshift=0.6cm]User.east) -- node[inline label]{Submits} node[near start, above, multi]{1} node[pos=0.93, above, multi]{0..*} ([yshift=0.6cm]User.east -| Report.west);
+\draw[umlcd style, ->, >=angle 90] ([yshift=-0.8cm]User.east -| Report.west) -- node[inline label]{Flags Account} node[near start, below, multi]{0..*} node[pos=0.93, below, multi]{0..1} ([yshift=-0.8cm]User.east);
+\draw[umlcd style, ->, >=angle 90] (Report.south) -- node[pos=0.43, inline label]{Flags Event} node[pos=0.08, right, multi]{0..*} node[pos=0.92, right, multi]{0..1} (Event.north);
+\draw[umlcd style, ->, >=angle 90] ([xshift=-1.3cm]Report.south) |- node[pos=0.12, left, multi]{0..*} (5.5,-3.8) -- (5.5,-17.3) -| node[pos=0.25, inline label]{Flags Post} node[pos=0.90, right, multi]{0..1} ([xshift=1.2cm]Post.north);
 
-% XOR Note
-\node[draw, fill=white, text width=4cm, rounded corners, font=\small] at (16, 2) {
-  \textbf{\{xor\} Constraint:}\\ 
-  A Report must target exactly one entity:\\ 
-  a User, a MediaPost, or a Comment.
+% Follows, Blocking & Interactions
+\draw[umlcd style, ->, >=angle 90] ([xshift=-1.0cm]Fan.south) |- node[pos=0.08, right, multi]{0..*} node[pos=0.62, inline label]{Follows} (1.6,-7.0) -- node[pos=0.80, right, multi]{0..*} ([xshift=1.6cm]Artist.north);
+\draw[umlcd style, ->, >=angle 90] ([xshift=0.9cm]Artist.north) -- node[pos=0.52, inline label]{Blocks} node[pos=0.10, right, multi]{0..*} node[pos=0.92, right, multi]{0..*} ([xshift=0.9cm]User.south);
+\draw[umlcd style, ->, >=angle 90] (Fan.south) -- node[inline label]{Records} node[near start, right, multi]{1} node[pos=0.92, right, multi]{0..*} (Interaction.north);
+\draw[umlcd style, ->, >=angle 90] (Interaction.south) |- node[pos=0.15, right, multi]{0..*} node[pos=0.64, inline label]{Targets} (1.4,-15.4) -- node[pos=0.85, right, multi]{1} ([xshift=1.4cm]Artist.south);
+
+% Events & Ticket Tiers
+\draw[umlcd style, ->, >=angle 90] (Artist.east) -- node[pos=0.28, inline label]{Manages} node[pos=0.06, above, multi]{1} node[pos=0.93, above, multi]{0..*} (Event.west |- Artist.east);
+\draw[umlcd style, ->, >=angle 90] (Event.south) -- node[pos=0.62, inline label]{Offers} node[near start, right, multi]{1} node[pos=0.92, right, multi]{0..*} (TicketTier.north);
+
+% Posts, Media & Comments
+\draw[umlcd style, ->, >=angle 90] (Artist.south) -- node[pos=0.55, inline label]{Publishes} node[near start, left, multi]{1} node[pos=0.92, left, multi]{0..*} (Post.north);
+\draw[umlcd style, ->, >=angle 90] (Post.west |- MediaFile.east) -- node[inline label]{Includes} node[near start, above, multi]{1} node[pos=0.92, above, multi]{0..*} (MediaFile.east);
+\draw[umlcd style, ->, >=angle 90] (Comment.south) |- node[pos=0.15, left, multi]{0..*} node[pos=0.75, inline label]{Belongs To} (-1.2,-15.8) -- node[pos=0.85, left, multi]{1} ([xshift=-1.2cm]Post.north);
+\draw[umlcd style, ->, >=angle 90] (Artist.west) -- node[inline label]{Monitors} node[near start, above, multi]{1} node[pos=0.92, above, multi]{0..*} (Comment.east |- Artist.west);
+\draw[umlcd style, ->, >=angle 90] ([xshift=-1.1cm]User.south) |- node[pos=0.12, left, multi]{1} node[pos=0.75, inline label]{Writes} (-7.5,-6.2) -- node[pos=0.85, left, multi]{0..*} (Comment.north);
+
+% XOR Constraint Note
+\node[draw, fill=white, text width=4.2cm, rounded corners, font=\small] at (18.5, -20.8) {
+  \textbf{\{xor\} Constraint:}\\
+  A Report targets exactly one entity:\\
+  a User, Post, or Event.
 };
 
 \end{tikzpicture}%
@@ -2086,17 +2132,27 @@ Existing platforms generally focus on a single medium (such as SoundCloud) or ca
 
 % ============================================================
 \chapter{Design Class Diagram}
-\begin{center}
-  \includegraphics[width=\textwidth, totalheight=15cm, keepaspectratio=false]{designClassDiagram.png}
-\end{center}
+
+To preserve readability across the full backend codebase, the Design Class Diagram is organized into two focused views. Boilerplate accessors, request and response DTOs, startup seeders, and individual Spring Data JPA repository interfaces are omitted from the diagrams so the core architectural responsibilities remain clear.
+
+\section{Controllers, Security, and Services}
+Figure~\ref{fig:dcd-services} illustrates the runtime request flow from the session filter and REST controllers through the domain services, centralized access control, notification service, and the JPA persistence boundary.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{dcd-services.png}
+  \caption{Design Class Diagram for ArtistConnect controllers, security, and domain services.}
+  \label{fig:dcd-services}
+\end{figure}
 
 \clearpage
-\section{Design Classes -- Search for Artist, Create Event, Review Report}
-The classes below are the ones used in Alex Garcia's sequence diagrams, with the operations and types from the implementation.
-Every Fan, Artist, and Admin operation goes through \texttt{AccessControlService.requireRole}, which only lets an active account with the required role continue.
-
-\input{alex_design_classes.tex}
-
+\section{Persistent Domain Entities and Enumerations}
+Figure~\ref{fig:dcd-entities} shows the JPA domain entities, key attributes, associations, and state enumerations persisted in MySQL.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{dcd-entities.png}
+  \caption{Design Class Diagram for ArtistConnect domain entities and enumerations.}
+  \label{fig:dcd-entities}
+\end{figure}
 
 % ============================================================
 \chapter{Implementation Overview}
