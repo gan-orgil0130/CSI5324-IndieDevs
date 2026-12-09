@@ -1,13 +1,14 @@
 @startuml
 left to right direction
-skinparam nodesep 20
-skinparam ranksep 50
+skinparam nodesep 12
+skinparam ranksep 60
 
 ' --- Visual Styling ---
 skinparam actorStyle hollow
 skinparam roundcorner 10
 skinparam shadowing false
 skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
 
 skinparam usecase {
     BackgroundColor #F8F9FA
@@ -20,7 +21,7 @@ skinparam usecase {
 skinparam rectangle {
     BorderColor #343A40
     BorderThickness 1.5
-    FontSize 16
+    FontSize 15
     FontStyle bold
 }
 
@@ -31,37 +32,72 @@ actor Admin
 
 ' --- System Boundary & Use Cases ---
 rectangle "Use Case Diagram" {
+    ' Artist Use Cases
+    usecase "Manage Artist Profile" as UC_ManageArtistProfile
+    usecase "Make a Post" as UC_MakePost
+    usecase "Manage Published Posts" as UC_ManagePosts
     usecase "Create Event" as UC_CreateEvent
     usecase "Update Event" as UC_UpdateEvent
     usecase "Monitor Comments" as UC_MonitorComments
-    usecase "Make a post" as UC_MakePost
-    
+    usecase "Submit Artist Verification\nApplication" as UC_SubmitVerif
+
+    ' Shared Use Cases (Artist & Fan)
+    usecase "Register Account" as UC_Register
+    usecase "Message Users" as UC_MessageUsers
+    usecase "Report Inappropriate\nContent" as UC_ReportContent
+
+    ' Shared Use Case (All Roles)
+    usecase "Log In to System" as UC_Login
+
+    ' Fan Use Cases
+    usecase "Manage Fan Profile" as UC_ManageFanProfile
     usecase "Search for Artist" as UC_SearchArtist
     usecase "Receive Recommendations" as UC_ReceiveRec
+    usecase "View Artist Profile,\nContent, and Events" as UC_ViewArtist
+    usecase "Follow Artist" as UC_FollowArtist
+    usecase "Unfollow Artist" as UC_UnfollowArtist
     usecase "Comment on Artwork" as UC_CommentArtwork
-    usecase "Message Users" as UC_MessageUsers
-    
+
+    ' Admin Use Cases
+    usecase "View Registered Users\nand Roles" as UC_ViewUsers
+    usecase "Review Artist Verification\nApplication" as UC_ReviewVerif
     usecase "Review Report" as UC_ReviewReport
     usecase "Suspend Artist Account" as UC_SuspendAccount
     usecase "Unban Fan" as UC_UnbanFan
-    usecase "Review Artist Verification\nApplication" as UC_ReviewVerif
 }
 
-' --- Relationships ---
+' --- Artist Relationships ---
+Artist -- UC_ManageArtistProfile
+Artist -- UC_MakePost
+Artist -- UC_ManagePosts
 Artist -- UC_CreateEvent
 Artist -- UC_UpdateEvent
 Artist -- UC_MonitorComments
-Artist -- UC_MakePost
+Artist -- UC_SubmitVerif
+Artist -- UC_Register
 Artist -- UC_MessageUsers
+Artist -- UC_ReportContent
+Artist -- UC_Login
 
-Fan -- UC_SearchArtist
-Fan -- UC_CommentArtwork
+' --- Fan Relationships ---
+Fan -- UC_Register
 Fan -- UC_MessageUsers
+Fan -- UC_ReportContent
+Fan -- UC_Login
+Fan -- UC_ManageFanProfile
+Fan -- UC_SearchArtist
+Fan -- UC_ViewArtist
+Fan -- UC_FollowArtist
+Fan -- UC_UnfollowArtist
+Fan -- UC_CommentArtwork
 
 UC_SearchArtist ..> UC_ReceiveRec : <<include>>
 
+' --- Admin Relationships ---
+Admin -- UC_Login
+Admin -- UC_ViewUsers
+Admin -- UC_ReviewVerif
 Admin -- UC_ReviewReport
 Admin -- UC_SuspendAccount
 Admin -- UC_UnbanFan
-Admin -- UC_ReviewVerif
 @enduml
