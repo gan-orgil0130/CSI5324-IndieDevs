@@ -2979,6 +2979,81 @@ Each script prints a PASS summary on success and saves failure screenshots to \t
 \end{itemize}
 
 % ============================================================
+\chapter{User Manual}
+
+ArtistConnect is a web-based platform that connects independent artists with their local audiences. You can use the application from any modern desktop or mobile web browser to discover creators, share multimedia work, promote events, exchange direct messages, and keep the community safe.
+
+\section{Getting Started}
+
+Open the ArtistConnect web address in your browser to register a new account or sign in with an existing one.
+
+\begin{itemize}
+  \item Creating a new account: Fans and Artists can register at \texttt{/register} by choosing their role, entering their account details, and setting a password of at least 8 characters.
+  \item Signing in: Fans and Artists sign in at \texttt{/login}. Administrators sign in through the dedicated portal at \texttt{/admin}.
+\end{itemize}
+
+\subsection{Demo Accounts}
+
+For evaluation and testing, the application includes pre-seeded accounts across all three roles. All seeded accounts use the password \texttt{password}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.18\textwidth}|>{\raggedright\arraybackslash}p{0.60\textwidth}|>{\raggedright\arraybackslash}p{0.14\textwidth}|}
+\hline
+\textbf{Role} & \textbf{Demo Accounts} & \textbf{Sign-in Page} \\ \hline
+Fan & Nicholas Nolen (\texttt{fan@test.com}), Jordan Smith (\texttt{jordan@test.com}) & \texttt{/login} \\ \hline
+Artist & William Waweru (\texttt{artist@test.com}), Luna Park (\texttt{luna-park}), The Juniper Collective (\texttt{juniper-collective}) & \texttt{/login} \\ \hline
+Administrator & Admin Alex (\texttt{admin@test.com}), Admin Garrett (\texttt{garrett@test.com}) & \texttt{/admin} \\ \hline
+\end{tabular}
+\end{center}
+
+Additional seeded Artist usernames available for sign-in at \texttt{/login} (also using \texttt{password}) are \texttt{the-riverbeds}, \texttt{marisol-vega}, \texttt{northside-brass}, \texttt{brazos-static}, \texttt{cottonland-strings}, \texttt{miles-bennett}, \texttt{amara-studio}, \texttt{sage-and-sound}, \texttt{mateo-cruz}, \texttt{kora-lin}, and \texttt{elena-rostova}.
+
+\section{Fan Guide}
+
+After signing in as a Fan, use the Fan workspace to explore artists and engage with the community.
+
+\begin{itemize}
+  \item Manage your profile: Open your profile settings to update your display name, biography, artistic interests, profile image, and privacy controls (including whether your profile, interests, and followed artists are visible to other users).
+  \item Discover artists and view recommendations: Use the search controls to find artists by name, artistic style, location, or distance radius. After interacting with artists on the platform, open the recommendations section to view suggested creators matching your interests.
+  \item View artist pages and follow creators: Select any artist to view their profile, published multimedia posts, and upcoming events. Select Follow to add the artist to your followed list, or Unfollow to remove them.
+  \item Comment on posts: Open a public artist post that allows comments, enter your message, and submit it. You can edit or delete your own comments at any time.
+  \item Send direct messages: Open Messages to search for another registered Fan or Artist and exchange private direct messages.
+  \item Report inappropriate content: If you see a post, event, or account that violates community guidelines, select Report, provide a reason, and submit the report for administrative review.
+\end{itemize}
+
+\section{Artist Guide}
+
+After signing in as an Artist, use the Artist workspace to manage your portfolio, events, and audience interactions.
+
+\begin{itemize}
+  \item Manage your artist profile: Update your display name, biography, artistic style, location, tags, and profile thumbnail so fans can find your page through search.
+  \item Submit a verification application: Open the verification section and submit your proposed genre, portfolio links, and description so an Administrator can review and verify your Artist status.
+  \item Create and manage multimedia posts: Publish posts containing text along with supported image, audio, or video files, and choose visibility and comment permissions. From your posts list, you can view, edit, or delete your published posts.
+  \item Create and update events: Open the Events section to schedule a show with a title, date and time, physical location or virtual link, capacity, description, and optional ticket tiers. You can save an event as a draft or submit it, and update or remove your events later if plans change.
+  \item Moderate comments and block users: Open the comments on your own posts to hide inappropriate remarks, report abusive comments to Administrators, or block a user from commenting on your posts and messaging you.
+  \item Message fans and other artists: Open Messages to start or reply to private conversations with Fans or fellow Artists.
+\end{itemize}
+
+\section{Administrator Guide}
+
+After signing in at \texttt{/admin}, use the Administrator dashboard to oversee accounts, creator verification, and community safety.
+
+\begin{itemize}
+  \item View registered users and roles: Open the accounts list to view all registered users, their assigned roles (Fan, Artist, or Administrator), and their current account status.
+  \item Review artist verification applications: Open the verification queue to inspect pending applications and approve or reject each request.
+  \item Review conduct reports: Open the pending reports queue, filter by target type (user, post, or event) if needed, examine the reported details, and record a moderation decision (dismiss the report, warn the user, remove the content, or suspend or ban the account).
+  \item Manage suspensions, restorations, and appeals: Suspend or ban accounts that violate platform rules to immediately block access, or restore previously suspended accounts from the accounts view. When a banned Fan submits an appeal, an Administrator other than the one who issued the original ban can review the appeal and either unban the account or mark the appeal invalid.
+\end{itemize}
+
+\section{Account Rules and Quick Troubleshooting}
+
+Platform permissions enforce core boundaries across all workspaces: only authorized Artists can create or edit their own posts and events, Fans cannot follow the same Artist more than once, users can edit or delete only their own comments (unless hidden or removed through moderation), private messages are accessible only to conversation participants, and suspended or banned accounts remain locked out until restored by an Administrator.
+
+\begin{itemize}
+  \item Sign-in fails or access is denied: Confirm that you are using \texttt{/login} for Fan and Artist accounts or \texttt{/admin} for Administrator accounts, double-check your password (new passwords must be at least 8 characters, and seeded accounts use \texttt{password}), and verify that the account is not suspended
+
+% ============================================================
 \chapter{UI Mockups}
 
 \begin{center}
